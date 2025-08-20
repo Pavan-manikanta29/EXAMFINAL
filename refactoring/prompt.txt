@@ -1,0 +1,16 @@
+Code Review & Refactoring
+
+Refactor the following C++ program into a  Object-Oriented design without changing its external behavior. Identify and fix issues such as lack of OOP, hardcoded values, no input validation, and repeated logic with magic numbers. Create the following classes: Sensor (with type, value, validation), Machine (that aggregates sensors, computes health, and raises alerts), and FactoryMonitor. Use encapsulation, constructors, const correctness, exception handling, and readable naming conventions. Replace hardcoded data with CSV file input, including error handling for empty or malformed CSV. Keep the program modular, maintainable, and robust while preserving the current observable functionality. code is 
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<double> temp = {95, 120};
+    vector<double> pressure = {220, 0};
+    vector<double> vibration = {0.7, 1.5};
+    for (int i=0; i<2; i++) {
+        double health = 100 - (temp[i]/2 + pressure[i]/10 + vibration[i]*20);
+        cout<<"Machine "<<i<<" health:"<<health<<endl;
+        if (health < 50) cout<<"ALERT"<<endl;
+    }
+}
