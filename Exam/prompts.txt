@@ -1,0 +1,27 @@
+
+1. Code generation and Debugging
+1. Generate a complete C++ console-based multi-file project that follows OOP principles and uses robust exception handling. The project must separate code into appropriate .h and .cpp files for each class. Requirements Sensor Class Attributes: id, type, reading. Allowed types: "Temperature", "Pressure", "Vibration". Validate type and reading values. Throw InvalidSensorException for invalid input (e.g., negative values, unknown type). Machine Class Holds multiple Sensor objects. Implements method computeHealth() with formula: health = 100 - (temp/2 + pressure/10 + vibration*20) If any sensor is missing, throw and catch a MissingSensorException, then print "Sensor Offline Warning". FactoryMonitor Class Manages multiple Machine objects. Evaluates each machine’s health. If health < 50, throw and catch a CriticalHealthException, then print "Critical Machine Failure Risk". main.cpp Reads machine and sensor data from a CSV file in format: Machine1, Temperature, 95 Machine1, Pressure, 220 Machine2, Vibration, 0.7 Wrap file reading, parsing, and object creation inside try/catch blocks. On invalid CSV rows, throw an exception and handle gracefully. Dynamically create Machine objects, add sensors, compute health, and print alerts. Constraints & Design Guidelines Use strong OOP principles: encapsulation, constructors, modular design. Place each class in its own .h and .cpp files with header guards and proper #includes. Define custom exception classes (InvalidSensorException, MissingSensorException, CriticalHealthException). Every function and parameter validation should use try/catch with meaningful error messages. Ensure the program handles errors.
+
+
+Refactor my multi-file C++ project (Sensor, Machine, FactoryMonitor, exceptions, main).
+Apply OOP best practices, use const correctness, and constructor initializer lists.
+Replace string sensor types with enum class and add helper converters.
+Extract repeated logic (CSV parsing, trimming) into utilities and reduce code duplication.
+Optimize performance with smart pointers, emplace_back, and STL algorithms.
+3.  Unit & Integration Testing
+
+
+Write complete unit and integration tests for my C++ project using cassert.
+Run the following test cases:
+Machine with temp=120, pressure=250, vibration=1.5 → health < 50 → Critical Machine Failure Risk.
+Machine with missing sensor → Sensor Offline Warning.
+Factory with machines [health=60, health=30] → average health = 45.
+Boundary case: health = 50 → No Alert.
+Empty CSV → throw exception.
+Ensure all test cases pass.
+If any test fails, refactor and optimize my project code to handle the failure safely without crashing,
+then provide the corrected code and updated tests until all pass.
+
+4. Documentation
+
+Generate a README.md file for my C++ project as part of the documentation deliverables. The README should be well-structured. It must contain the following sections: Introduction (brief overview of the project and its purpose), System Requirements (list of prerequisites like g++, VS Code, and required extensions), Explanation of Classes and Functions (clear breakdown of each class, attributes, and methods with their roles), and Sample Input/Output (examples that demonstrate how the program works, including expected outputs).

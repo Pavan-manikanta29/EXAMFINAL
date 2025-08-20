@@ -1,0 +1,7 @@
+Machine1, Temperature, 95
+Machine1, Pressure, 220
+Machine1, Vibration, 0.7
+Machine2, Temperature, 60
+Machine2, Pressure, 400
+Machine3, Vibration, 1.2
+InvalidMachine, Unknown, -5
